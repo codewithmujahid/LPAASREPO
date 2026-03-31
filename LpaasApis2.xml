@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<test thread-count="5" name="Test">
+			<classes>
+  	           <class name="DailyScriptsAPIs_Lpaas.CheckForEasyPointsRedemption_OTP" />
+			    <class name="DailyScriptsAPIs_Lpaas.ResendOTP01" />
+				<class name="DailyScriptsAPIs_Lpaas.GetOTPDetailsApi" />
+				<class name="DailyScriptsAPIs_Lpaas.ConfirmOTP01" />
+			    <class name="DailyScriptsAPIs_Lpaas.ConfirmEasyPointsRedemption_OTP" /> 
+				<class name="DailyScriptsAPIs_Lpaas.GenerateOTP" />
+				<class name="DailyScriptsAPIs_Lpaas.ValidateOTP" />
+		        <class name="DailyScriptsAPIs_Lpaas.UpdateBillNo01" />       
+		        <class name="DailyScriptsAPIs_Lpaas.IssueCoupon01" /> 
+				<class name="DailyScriptsAPIs_Lpaas.RedeemCoupon01" />
+				<class name="DailyScriptsAPIs_Lpaas.UnBlockCoupon" />
+				<class name="DailyScriptsAPIs_Lpaas.RedeemCoupon02"/>
+				<class name="DailyScriptsAPIs_Lpaas.CouponOTP" />
+			  	<class name="DailyScriptsAPIs_Lpaas.UseCoupon01" />
+		 	 	<class name="DailyScriptsAPIs_Lpaas.UpdateCouponStatus01" />
+			    <class name="DailyScriptsAPIs_Lpaas.CheckCouponAvailability01" />     	 	
+		        <class name="DailyScriptsAPIs_Lpaas.IssueGV01" />
+				<class name="DailyScriptsAPIs_Lpaas.RedeemGV01" /> 
+				<class name="DailyScriptsAPIs_Lpaas.UnblockGV" />
+				<class name="DailyScriptsAPIs_Lpaas.RedeemGV02" />
+				<class name="DailyScriptsAPIs_Lpaas.GvOTP" />
+				<class name="DailyScriptsAPIs_Lpaas.UseGV01" />
+				<class name="DailyScriptsAPIs_Lpaas.RollBackGV" />
+				<class name="DailyScriptsAPIs_Lpaas.UpdateGVStatus01" />
+				<class name="DailyScriptsAPIs_Lpaas.CheckGVAvailability01" /> 
+				</classes>
+	</test><!-- Test -->
+</suite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<test thread-count="5" name="Test">
+		<classes>
+      		      <class name="SpamingRule.GenerateOTP" /> 
+      		      <class name="SpamingRule.Genrate_AND_ValidateOTP1" />
+      		      <class name="SpamingRule.Genrate_AND_ValidateOTP2" />
+      		      <class name="SpamingRule.CheckForEasyPointsRedemption_OTP" />
+      		      <class name="SpamingRule.ResendOTP01" />	 
+      		      <class name="SpamingRule.GVOTP_IssueGV_1" />
+      		      <class name="SpamingRule.GVOTP_RedeemGV02" />
+      		      <class name="SpamingRule.GvOTP_03" />
+      		      </classes>
+	</test><!-- Test -->
+</suite>

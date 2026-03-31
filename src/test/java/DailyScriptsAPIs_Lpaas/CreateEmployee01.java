@@ -1,0 +1,112 @@
+package DailyScriptsAPIs_Lpaas;
+
+import java.io.File;
+import java.io.IOException;
+import jxl.Workbook;
+import jxl.read.biff.BiffException;
+import org.apache.commons.io.FileUtils;
+import org.json.JSONException;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
+import org.testng.annotations.Test;
+import com.lpaas.utils.CommonUtils;
+import com.relevantcodes.extentreports.ExtentReports;
+import com.relevantcodes.extentreports.ExtentTest;
+import com.relevantcodes.extentreports.LogStatus;
+
+import Excels.Excels;
+
+public class CreateEmployee01 extends CommonUtils {
+	public String data = path + "CreateEmployeeXMLdata.xls";
+	public String MasterData = path + "MasterData.xls";
+	public ExtentReports report = new ExtentReports("ExtentReports/" + programcode + "/CreateEmployee01.html");
+	public ExtentTest logger = report.startTest("CreateEmployee");
+
+@Test
+	public void beforeMethod() throws BiffException, IOException, JSONException, InterruptedException {
+		f = new File(data);
+		wb = Workbook.getWorkbook(f);
+		s = wb.getSheet(0);
+		openbrowser(Dynamicbrowser);
+		for (int i = 1; i < s.getRows(); i++) {
+			driver.get(APIURL);
+			Select dropdown = new Select(driver.findElement(By.xpath("//*[@id='ddlSelectMethods']")));
+			dropdown.selectByVisibleText("CreateEmployee");
+			Actions a = new Actions(driver);
+			a.sendKeys(Keys.TAB, "<Request>").build().perform();
+			f = new File(MasterData);
+			wb = Workbook.getWorkbook(f);
+			s = wb.getSheet(0);
+			a.sendKeys(Keys.ENTER, "<SecurityToken>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(1, 1).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</SecurityToken>").build().perform();
+			a.sendKeys(Keys.ENTER, "<CountryCode>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(3, 1).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</CountryCode>").build().perform();
+			a.sendKeys(Keys.ENTER, "<UserName>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(0, 1).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</UserName>").build().perform();
+			a.sendKeys(Keys.ENTER, "<StoreCode>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(2, 1).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</StoreCode>").build().perform();
+			a.sendKeys(Keys.ENTER, "<LpaasApisNumber>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(4, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</LpaasApisNumber>").build().perform();
+			f = new File(data);
+			wb = Workbook.getWorkbook(f);
+			s = wb.getSheet(0);
+			a.sendKeys(Keys.ENTER, "<BandCode>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(0, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</BandCode>").build().perform();
+			a.sendKeys(Keys.ENTER, "<EmployeeCode>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(2, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</EmployeeCode>").build().perform();
+			a.sendKeys(Keys.ENTER, "<DailyLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(4, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</DailyLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<MonthlyLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(5, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</MonthlyLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<QuarterlyLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(6, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</QuarterlyLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<HalfYearlyLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(7, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</HalfYearlyLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<HalfYearlyLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(8, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</HalfYearlyLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<CalenderYearLimit>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(9, i).getContents()).build().perform();
+			a.sendKeys(Keys.INSERT, "</CalenderYearLimit>").build().perform();
+			a.sendKeys(Keys.ENTER, "<CustomerTypeCode>").build().perform();
+			a.sendKeys(Keys.INSERT, s.getCell(12, i).getContents()).build().perform();
+			a.sendKeys(Keys.ENTER, "</CustomerTypeCode>").build().perform();
+			a.sendKeys(Keys.ENTER, "</Request>").build().perform();
+			driver.findElement(By.xpath("//*[@id='btnSubmit']")).click();
+			File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+			FileUtils.copyFile(src,
+					new File(Excels.Screenshots+"/"+programcode+"/"+Executiontype+"/"+CalenderToday1()+ "/CreateEmployee01." + timestamp() + ".png"));
+			String XMLresponse = driver.findElement(By.xpath("//*[@id='txtResponse']")).getText();
+			System.out.println(XMLresponse);
+			 System.out.println("CreateEmployee Api ");
+
+			if (XMLresponse.contains("Success")) {
+				System.out.println("Pass");
+				logger.log(LogStatus.PASS, "Response is Success", logger
+						.addScreenCapture(Excels.Screenshots+"/"+programcode+"/"+ Executiontype+"/"+CalenderToday1()+"/CreateEmployee01." + timestamp() + ".png"));
+			} else {
+				System.out.println("Fail");
+				logger.log(LogStatus.FAIL, "Failed", logger
+						.addScreenCapture(Excels.Screenshots+"/"+programcode+"/"+ Executiontype+"/"+CalenderToday1()+"/CreateEmployee01." + timestamp() + ".png"));
+			}
+			report.endTest(logger);
+			report.flush();
+		}
+		driver.close();
+	}
+}

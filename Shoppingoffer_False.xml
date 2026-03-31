@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<test thread-count="5" name="Test">
+		<classes>
+      		      <class name="Shopping_offer.True_NR_SpendVist" />
+      		      <class name="Shopping_offer.NR_OnlySpends" />
+      		      <class name="Shopping_offer.Recurrance_OnlySpends" />
+      		      <class name="Shopping_offer.Recurrance_AccrossVist" />
+      		      <class name="Shopping_offer.Recurrance_QualifingVist" />
+      		      <class name="Shopping_offer.Old_Member" />
+				
+		</classes>
+	</test><!-- Test -->
+</suite>

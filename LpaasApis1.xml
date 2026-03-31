@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<test thread-count="5" name="Test">
+		<classes>
+            <class name="DailyScriptsAPIs_Lpaas.RegisterAccount01" />
+			<class name="DailyScriptsAPIs_Lpaas.AssignTier01" />
+			<class name="DailyScriptsAPIs_Lpaas.CreateEmployee01" />  
+			<class name="DailyScriptsAPIs_Lpaas.CustomerProfile" />
+			<class name="DailyScriptsAPIs_Lpaas.IsCustomer" />
+			<class name="DailyScriptsAPIs_Lpaas.GetTierDetails"/>
+			<class name="DailyScriptsAPIs_Lpaas.SearchMember01"/>
+			<class name="DailyScriptsAPIs_Lpaas.GetCustomerTransactionDetails" />   
+			<class name="DailyScriptsAPIs_Lpaas.GetCustomerReferalCode01" />
+			<class name="DailyScriptsAPIs_Lpaas.GenerateReferralCode01" /> 
+			<class name="DailyScriptsAPIs_Lpaas.AvailableOffers" />
+			<class name="DailyScriptsAPIs_Lpaas.UpdateMemberProfile" />
+		  	<class name="DailyScriptsAPIs_Lpaas.SaveChildrenDetails01" />
+			<class name="DailyScriptsAPIs_Lpaas.CustomerAvailablePoints01" />
+			<class name="DailyScriptsAPIs_Lpaas.GetAvailableGVS01" />
+			<class name="DailyScriptsAPIs_Lpaas.GetAvailableCoupon01" />  
+			<class name="DailyScriptsAPIs_Lpaas.SaveSKUBillDetails" />
+			<class name="DailyScriptsAPIs_Lpaas.GetSKUBillDetails" />
+		    <class name="DailyScriptsAPIs_Lpaas.EasyPointsAccrualEOSS01" />
+			<class name="DailyScriptsAPIs_Lpaas.EasyPointRefund" />
+			<class name="DailyScriptsAPIs_Lpaas.FlatEasyPointsAccrual01" />
+			<class name="DailyScriptsAPIs_Lpaas.FlatEasyPointsRedemption01" />
+			<class name="DailyScriptsAPIs_Lpaas.MergeGV" />  
+			<class name="DailyScriptsAPIs_Lpaas.FetchLpaasCommunication" /> 
+			<class name="DailyScriptsAPIs_Lpaas.EasyPointsAccrual01" />
+			<class name="DailyScriptsAPIs_Lpaas.BillRewardDetailsAPI" />  
+			<class name="DailyScriptsAPIs_Lpaas.CheckForEasyPointsRedemption_OTP" />
+			<class name="DailyScriptsAPIs_Lpaas.ReleaseRedemptionPoints01" />
+			<class name="DailyScriptsAPIs_Lpaas.GetValidRedemptionTransaction" /> 
+		    <class name="DailyScriptsAPIs_Lpaas.CheckForEasyPointsRedemption"/>
+			<class name="DailyScriptsAPIs_Lpaas.GetBlockedPointsDetails" /> 
+			
+			
+		</classes>
+	</test><!-- Test -->
+</suite>
